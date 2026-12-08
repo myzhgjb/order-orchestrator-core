@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>订单全流程编排 · 长任务工作台</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">OF</div>
+        <div class="brand-text">
+            <h1>订单全流程编排</h1>
+            <p>下单 → 锁库 → 支付 → 拣货 → 发货 → 签收 · 状态机 + 检查点 + 幂等 + 补偿</p>
+        </div>
+    </div>
+    <div class="top-actions">
+        <span class="pill" id="timeoutBadge">支付超时 --</span>
+        <span class="pill pill-ok" id="cpBadge">检查点 --</span>
+        <button class="btn primary" id="btnSeed">一键造演示单</button>
+        <button class="btn ghost" id="btnScan">扫描超时</button>
+        <button class="btn ghost" id="btnReset">重置</button>
+    </div>
+</header>
+
+<main>
+    <section class="kpis" id="kpis"></section>
+
+    <div class="layout">
+        <aside class="panel list-panel">
+            <div class="panel-head">
+                <h2>订单列表</h2>
+                <button class="btn small" id="btnNew">+ 新建</button>
+            </div>
+            <div class="order-list" id="orderList">
+                <div class="empty">暂无订单，点右上角「一键造演示单」</div>
+            </div>
+        </aside>
+
+        <section class="panel detail-panel" id="detail">
+            <div class="empty big">
+                <div class="empty-icon">◷</div>
+                <p>选择左侧订单查看 8 步执行链路与补偿面板</p>
+            </div>
+        </section>
+    </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

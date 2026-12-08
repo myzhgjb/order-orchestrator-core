@@ -1,0 +1,29 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: order-orchestrator
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+# 所有运行态数据落在项目目录 data/ 下，便于演示崩溃恢复
+app:
+  data-dir: ./data
+  # 未支付超时阈值（毫秒）。演示调小，真实场景是 30 分钟
+  pay-timeout-ms: 90000
+  # 定时扫描间隔
+  timeout-scan-interval-ms: 10000
+  # 超过这个金额的发货补偿动作必须转人工审批（分）
+  compensation-approval-cents: 500000
+
+logging:
+  level:
+    root: INFO
+    com.myzhgjb.orderflow: INFO

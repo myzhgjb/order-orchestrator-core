@@ -1,0 +1,21 @@
+# Maven 构建产物
+target/
+
+# 运行态数据（检查点、幂等账本、审批队列、审计日志）
+data/
+logs/
+*.log
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# 系统
+.DS_Store
+Thumbs.db
